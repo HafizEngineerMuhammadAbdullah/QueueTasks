@@ -1,21 +1,19 @@
 #include <iostream>
 using namespace std;
 
-#define MAX 5// fixed size of queue
+#define MAX 5 // fixed size of queue
 
 class Queue {
 private:
-  int front; // index of front element
-  int rear; // index of last element
-  int queueArr[MAX];// static array for queue
+  int front;         // index of front element
+  int rear;          // index of last element
+  int queueArr[MAX]; // static array for queue
 
 public:
   // Constructor: initializes empty queue
-  Queue() {
-    front = rear = -1;
-  }
+  Queue() { front = rear = -1; }
 
-    // ------------------- Push (Enqueue) Operation -------------------
+  // ------------------- Push (Enqueue) Operation -------------------
   // Inserts an element at the rear of the queue
   bool push(int val) {
     if (isFull()) {
@@ -23,16 +21,14 @@ public:
       return false;
     }
     // If queue is empty, initialize front
-    if(isEmpty()){
-        front = 0;
+    if (isEmpty()) {
+      front = 0;
     }
-    queueArr[++rear] = val;// increment rear and insert value
+    queueArr[++rear] = val; // increment rear and insert value
     cout << "Successfully pushed(inserted)!" << endl;
     return true;
   }
 
-
-  
   // ------------------- Pop (Dequeue) Operation -------------------
   // Removes and returns the front element of queue
   int pop() {
@@ -45,45 +41,42 @@ public:
     int popVal = queueArr[front++];
     // Reset if queue becomes empty to reclaim space
     if (front > rear) {
-        front = rear = -1;
+      front = rear = -1;
     }
     return popVal;
   }
 
-  
   // ------------------- Peek Operation -------------------
   // Returns front element without removing it
   int peek() { return isEmpty() ? -1 : queueArr[front]; }
 
-  
   // ------------------- isEmpty -------------------
   // Checks whether queue is empty
   bool isEmpty() { return (front == -1) && (rear == -1); }
 
-    // ------------------- isFull -------------------
+  // ------------------- isFull -------------------
   // Checks whether queue is full
   bool isFull() { return rear == MAX - 1; }
 
-    // ------------------- Display Queue -------------------
+  // ------------------- Display Queue -------------------
   // Displays all elements from front to rear
-  void displayQueue(){
-    if(isEmpty() || front > rear){
+  void displayQueue() {
+    if (isEmpty() || front > rear) {
       cout << "Queue is empty(Underflow).Nothing to display!" << endl;
       return;
     }
-    for(int i = front; i <= rear; ++i ){
+    for (int i = front; i <= rear; ++i) {
       cout << queueArr[i] << " ";
     }
     cout << endl;
   }
-
 };
-
 
 // ------------------- Menu Instructions -------------------
 void instructions() {
   cout << "\n1.Add(Enqueue/Insert) an Element inside the Queue" << endl;
-  cout << "2.Pop(Dequeue/Delete/Remove/Eliminate) an Element from the Queue" << endl;
+  cout << "2.Pop(Dequeue/Delete/Remove/Eliminate) an Element from the Queue"
+       << endl;
   cout << "3.See Front Element of Stack" << endl;
   cout << "4.Display Queue Elements" << endl;
   cout << "5.Check Whether the Queue is Empty or not" << endl;
@@ -135,7 +128,7 @@ int main() {
        << endl;
   cout << "\n \t \t \t \t \t=============================================="
        << endl;
-       test();
+  test();
   // Queue q(5);
   // q.push(1);
   // q.push(2);
